@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Summary Dashboard RH Logística</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,500,0,0" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=19" />
+  </head>
+  <body>
+    <main class="dashboard" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow editable-text" data-edit-key="eyebrow">People Logistics | Summary Dashboard</p>
+          <h1 class="editable-text" data-edit-key="mainTitle">Operación RH Logística</h1>
+          <div class="title-date">
+            <span class="material-symbols-rounded">event_available</span>
+            <strong id="currentDate">--</strong>
+            <span id="currentWeek">--</span>
+          </div>
+        </div>
+        <div class="filters">
+          <button class="action-btn" id="adminBtn">
+            <span class="material-symbols-rounded">database</span>
+            Admin
+          </button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <section class="content-grid">
+        <article class="panel main-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="editable-text" data-edit-key="trendTitle">Comportamiento operativo</h2>
+              <p class="editable-text" data-edit-key="trendSubtitle">Ingresos, bajas y purgas por semana</p>
+            </div>
+            <span class="badge" id="criticalBadge">Analizando</span>
+          </div>
+          <div class="chart-wrap tall">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </article>
+
+        <article class="panel compact-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="editable-text" data-edit-key="rotationTitle">Rotación</h2>
+              <p class="editable-text" data-edit-key="rotationSubtitle">Área, TL y turno</p>
+            </div>
+          </div>
+          <div class="rotation-layout">
+            <div class="rotation-block area-block">
+              <span>Área</span>
+              <div class="rotation-area-visual">
+                <div class="chart-wrap donut"><canvas id="rotationAreaChart"></canvas></div>
+                <div class="bars" id="rotationAreaBars"></div>
+              </div>
+            </div>
+            <div class="rotation-block area-block">
+              <span>Team Leader</span>
+              <div class="rotation-area-visual">
+                <div class="chart-wrap donut"><canvas id="rotationLeaderChart"></canvas></div>
+                <div class="bars" id="rotationLeaderBars"></div>
+              </div>
+            </div>
+            <div class="rotation-block area-block">
+              <span>Turno</span>
+              <div class="rotation-area-visual">
+                <div class="chart-wrap donut"><canvas id="rotationShiftChart"></canvas></div>
+                <div class="bars" id="rotationShiftBars"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel compact-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="editable-text" data-edit-key="demographicsTitle">Demográficos</h2>
+              <p class="editable-text" data-edit-key="demographicsSubtitle">Sexo, edad y ubicación</p>
+            </div>
+          </div>
+          <div class="triple-donut">
+            <div class="demo-section">
+              <span class="demo-section-label">Sexo</span>
+              <div class="demo-chart-row">
+                <div class="chart-wrap demo-donut"><canvas id="sexChart"></canvas></div>
+                <div class="demo-legend" id="sexLegend"></div>
+              </div>
+            </div>
+            <div class="demo-section">
+              <span class="demo-section-label">Edad</span>
+              <div class="demo-chart-row">
+                <div class="chart-wrap demo-donut"><canvas id="ageChart"></canvas></div>
+                <div class="demo-legend" id="ageLegend"></div>
+              </div>
+            </div>
+            <div class="demo-section">
+              <span class="demo-section-label">Ubicación</span>
+              <div class="demo-chart-row">
+                <div class="chart-wrap demo-donut"><canvas id="siteChart"></canvas></div>
+                <div class="demo-legend" id="siteLegend"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel compact-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="editable-text" data-edit-key="absenceTitle">Ausentismo</h2>
+              <p>Riesgo por faltas</p>
+            </div>
+            <span class="badge muted" id="absenceBadge">0 críticos</span>
+          </div>
+          <div class="risk-list" id="absenceList"></div>
+          <div class="bars tight" id="absenceBars"></div>
+        </article>
+
+        <article class="panel compact-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="editable-text" data-edit-key="tenureTitle">Permanencia</h2>
+              <p class="editable-text" data-edit-key="tenureSubtitle">Riesgo temprano de abandono</p>
+            </div>
+          </div>
+          <div class="tenure-dashboard" id="tenureDashboard"></div>
+        </article>
+
+        <article class="panel compact-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="editable-text" data-edit-key="motivesTitle">Motivos de baja</h2>
+              <p class="editable-text" data-edit-key="motivesSubtitle">Concentración ejecutiva</p>
+            </div>
+          </div>
+          <div class="bars motives" id="motiveBars"></div>
+        </article>
+
+        <article class="panel summary-panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="editable-text" data-edit-key="summaryTitle">Resumen ejecutivo</h2>
+              <p class="editable-text" data-edit-key="summarySubtitle">Lectura rápida de operación</p>
+            </div>
+            <span class="badge" id="recordCount">0 registros</span>
+          </div>
+          <div class="executive-grid" id="executiveSummary"></div>
+        </article>
+      </section>
+    </main>
+
+    <section class="admin-overlay" id="adminOverlay" aria-hidden="true">
+      <div class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <div class="admin-head">
+          <div>
+            <p class="eyebrow">Administración de datos</p>
+            <h2 id="adminTitle">Editor manual del dashboard</h2>
+          </div>
+          <div class="admin-actions">
+            <label>
+              Fecha dashboard
+              <input id="dashboardDate" type="date" />
+            </label>
+            <button class="action-btn" id="exportPngBtn" title="Exportar la vista principal como imagen PNG">
+              <span class="material-symbols-rounded">image</span>
+              Exportar PNG
+            </button>
+            <button class="action-btn" id="clearBtn" title="Restaurar datos demo y limpiar cambios guardados">
+              <span class="material-symbols-rounded">delete_sweep</span>
+              Restaurar demo
+            </button>
+            <button class="icon-btn" id="closeAdminBtn" title="Cerrar panel">
+              <span class="material-symbols-rounded">close</span>
+            </button>
+          </div>
+        </div>
+        <div class="module-editor" id="moduleEditor"></div>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="script.js?v=19"></script>
+  </body>
+</html>
